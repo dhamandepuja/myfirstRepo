@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Column Insertion</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2>Dynamic Column Insertion with jQuery</h2>
+
+    <!-- Row container -->
+    <div id="row1" class="row mt-2">
+        <div class="col-md-3 border p-2">Column 1</div>
+        <div class="col-md-3 border p-2">Column 2</div>
+        <div class="col-md-3 border p-2">Column 3</div>
+        <div class="col-md-3 border p-2">Column 4</div>
+    </div>
+    
+    <div id="row2" class="row mt-2">
+        <div class="col-md-3 border p-2">Column 5</div>
+        <div class="col-md-3 border p-2">Column 6</div>
+        <div class="col-md-3 border p-2">Column 7</div>
+        <div class="col-md-3 border p-2">Column 8</div>
+    </div>
+
+    <!-- Button to add column at index -->
+    <button class="btn btn-primary mt-3" id="addColumnBtn">Add Column at Index 1 in Row 2</button>
+</div>
+
+<!-- jQuery and Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script> <!-- Separate JS file -->
+</body>
+</html>
+
+<script>$(document).ready(function () {
+    // Read initial columns from the HTML (use data storage)
+    let row1 = [];
+    let row2 = [];
+
+    // Load existing columns into arrays
+    $('#row1 .col-md-3').each(function () {
+        row1.push($(this).text());
+    });
+
+    $('#row2 .col-md-3').each(function () {
+        row2.push($(this).text());
+    });
+
+    // Function to rebuild rows based on arrays
+    function buildRows() {
+        $('#row1').empty(); // Clear existing columns in row 1
+        $('#row2').empty(); // Clear existing columns in row 2
+
+        // Build row 1
+        row1.forEach(col => {
+            $('#row1').append(`<div class="col-md-3 border p-2">${col}</div>`);
+        });
+
+        // Build row 2
+        row2.forEach(col => {
+            $('#row2').append(`<div class="col-md-3 border p-2">${col}</div>`);
+        });
+    }
+
+    // Function to add a column at a specific index in row 2
+    function addColumnAtIndex(index, newColumn) {
+        if (index >= 0 && index <= row2.length) {
+            // Insert the new column at the specified index
+            row2.splice(index, 0, newColumn);
+
+            // If row2 exceeds 4 columns, shift the last column to row1
+            if (row2.length > 4) {
+                let shiftedColumn = row2.pop(); // Remove last column from row2
+                row1.push(shiftedColumn); // Add it to row1
+            }
+        }
+        buildRows(); // Refresh the rows after update
+    }
+
+    // Button click event to add new column at index 1 in row 2
+    $('#addColumnBtn').on('click', function () {
+        addColumnAtIndex(1, 'New Column'); // Add new column at index 1
+    });
+
+    // Initial build
+    buildRows();
+});
+</script>
